@@ -4,11 +4,14 @@
 #
 #     opus | fable | sonnet | haiku | unknown
 #
-# Shared by the fable-advisor (Opus-main) and fable-coordinator (Fable-main)
-# skills' step 0. Both self-gate on the live main model, and a mid-session
-# `/model` switch (or an automatic usage-limit fallback) silently invalidates
-# whatever the model *remembers* being — so we DERIVE the answer from the
-# session transcript instead of trusting self-image.
+# Used by the `model-routing` skill's step 0 to pick a row out of its tier
+# table. A mid-session `/model` switch (or an automatic usage-limit fallback)
+# silently invalidates whatever the model *remembers* being — so we DERIVE the
+# answer from the session transcript instead of trusting self-image.
+#
+# (Was shared by the fable-advisor / fable-coordinator pair before they were
+# merged into `model-routing` on 2026-07-27. Emits the same tokens; the caller
+# now maps the token to a tier row rather than to one of two skills.)
 #
 # Why not just read the last assistant message's `.message.model`?
 #   The current turn's assistant message is not flushed to the transcript until
